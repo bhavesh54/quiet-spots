@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuietSpots — Created by Bhavesh Bhardwaj</title>
+  <style>
+    * { box-sizing: border-box; font-family: "Inter", system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: #faf7f2;
+      color: #1f2937;
+      padding: 28px 18px;
+      display: flex;
+      justify-content: center;
+    }
+    .container { width: 100%; max-width: 780px; }
+    header {
+      background: #ffffff;
+      border: 1px solid #e7e0d5;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(31, 41, 55, 0.05);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+      color: #14532d;
+      letter-spacing: -0.5px;
+    }
+    .creator {
+      display: inline-block;
+      margin: 0 0 12px;
+      padding: 5px 12px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #92400e;
+    }
+    p.sub {
+      margin: 0;
+      color: #4b5563;
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0;
+    }
+    .filter-btn {
+      padding: 9px 16px;
+      border-radius: 12px;
+      border: 1px solid #d6cfc2;
+      background: #ffffff;
+      color: #374151;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover {
+      border-color: #15803d;
+      color: #15803d;
+    }
+    .filter-btn.active {
+      background: #15803d;
+      border-color: #15803d;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(21, 128, 61, 0.22);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e7e0d5;
+      border-top: 4px solid #15803d;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(31, 41, 55, 0.04);
+    }
+    .card h3 {
+      margin: 0 0 4px;
+      color: #111827;
+      font-size: 1.12rem;
+    }
+    .area {
+      color: #b45309;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .desc {
+      color: #4b5563;
+      font-size: 0.9rem;
+      margin: 0 0 14px;
+      line-height: 1.48;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tag {
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .meta {
+      font-size: 0.83rem;
+      color: #6b7280;
+      border-top: 1px dashed #e5e7eb;
+      padding-top: 10px;
+      font-weight: 500;
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #6b7280;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌿 QuietSpots</h1>
+      <div class="creator">Created by Bhavesh Bhardwaj</div>
+      <p class="sub">Padhai, coding ya shanti se kaam karne ke liye best spots — filter karo aur chuno.</p>
+    </header>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterSpots('all', this)">All Spots</button>
+      <button class="filter-btn" onclick="filterSpots('quiet', this)">🤫 Quiet Study</button>
+      <button class="filter-btn" onclick="filterSpots('wifi', this)">📶 AC + Wi-Fi</button>
+      <button class="filter-btn" onclick="filterSpots('socket', this)">🔌 Charging Socket</button>
+      <button class="filter-btn" onclick="filterSpots('parking', this)">🅿️ Free Parking</button>
+    </div>
+
+    <div class="grid" id="spotsGrid"></div>
+
+    <div class="footer">Warm Daylight Edition • Aap apne area ke real spots easily add kar sakte hain</div>
+  </div>
+
+  <script>
+    const spots = [
+      {
+        name: "Central Study Corner",
+        area: "Sector 17 • Chandigarh",
+        desc: "Bilkul shant mahol, long study sessions ke liye perfect. Subah ke time sabse kam bheed hoti hai.",
+        tags: ["quiet", "socket", "wifi"],
+        labels: ["🤫 Quiet Study", "🔌 Socket", "📶 Wi-Fi"],
+        timing: "8:00 AM – 9:00 PM"
+      },
+      {
+        name: "Roast & Work Cafe",
+        area: "Phase 7 • Mohali",
+        desc: "Laptop-friendly seating, fast Wi-Fi aur acchi coffee. Freelancers aur group projects ke liye badhiya.",
+        tags: ["wifi", "socket", "parking"],
+        labels: ["📶 AC + Wi-Fi", "🔌 Socket", "🅿️ Parking"],
+        timing: "10:00 AM – 11:00 PM"
+      },
+      {
+        name: "Green Bench Garden Zone",
+        area: "Sector 67 • Mohali",
+        desc: "Khuli hawa mein reading ya phone calls ke liye best. Sham 5 baje ke baad kaafi sukoon rehta hai.",
+        tags: ["quiet", "parking"],
+        labels: ["🤫 Quiet Study", "🅿️ Free Parking"],
+        timing: "6:00 AM – 8:00 PM"
+      },
+      {
+        name: "Midnight Desk Co-Work",
+        area: "Airport Road • Sector 82",
+        desc: "Late-night coding aur focus work ke liye peaceful desks with dedicated power plugs.",
+        tags: ["quiet", "wifi", "socket", "parking"],
+        labels: ["🤫 Quiet", "📶 Wi-Fi", "🔌 Socket", "🅿️ Parking"],
+        timing: "9:00 AM – 12:00 AM"
+      }
+    ];
+
+    function render(list) {
+      const grid = document.getElementById("spotsGrid");
+      grid.innerHTML = list.map(s => `
+        <div class="card">
+          <div>
+            <h3>${s.name}</h3>
+            <div class="area">${s.area}</div>
+            <p class="desc">${s.desc}</p>
+            <div class="tags">${s.labels.map(l => `<span class="tag">${l}</span>`).join("")}</div>
+          </div>
+          <div class="meta">🕒 Timing: ${s.timing}</div>
+        </div>
+      `).join("");
+    }
+
+    function filterSpots(tag, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (tag === "all") render(spots);
+      else render(spots.filter(s => s.tags.includes(tag)));
+    }
+
+    render(spots);
+  </script>
+</body>
+</html>
